@@ -7,7 +7,6 @@ import ProductCard, { citrusMatchaTea } from "./List1";
 export default function App() {
   const [rotLeft, setRotLeft] = useState(false);
   const [rotRight, setRotRight] = useState(false);
-  const [showClickText, setShowClickText] = useState(false);
   const [envIntensity, setEnvIntensity] = useState(1);
   const [mobileBrightness, setMobileBrightness] = useState(1.1);
   const [contextLost, setContextLost] = useState(false);
@@ -83,7 +82,6 @@ export default function App() {
             envIntensity={envIntensity}
             sceneBrightness={mobileBrightness}
             lowTierDevice={lowTierDevice}
-            onModelClick={() => setShowClickText(true)}
           />
         </Suspense>
       </Canvas>
@@ -136,8 +134,6 @@ export default function App() {
         )}
       </div>
 
-      {/* Show click message if the model was clicked */}
-      {showClickText ? <p className="click-message">Stay strong can.</p> : null}
       <section className="list-section">
         <ProductCard product={citrusMatchaTea} />
       </section>
